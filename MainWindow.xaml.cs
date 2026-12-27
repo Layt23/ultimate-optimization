@@ -359,15 +359,36 @@ public partial class MainWindow : Window
             Fill = new SolidColorBrush(Color.FromArgb(25, 255, 255, 255))
         };
         emblem.Children.Add(ring);
-        var logo = new PathShape
+        var logo = new Grid { Width = 84, Height = 84 };
+        logo.Children.Add(new PathShape
         {
-            Data = Geometry.Parse("M14,8 L14,29 C14,38 19,44 28,44 C37,44 42,38 42,29 L42,8 L34,8 L34,29 C34,33 32,36 28,36 C24,36 22,33 22,29 L22,8 Z M34,7 L25,24 L32,24 L28,42 L43,21 L36,21 L40,7 Z"),
-            Fill = Brushes.White,
-            Width = 44,
-            Height = 44,
-            Stretch = Stretch.Uniform,
-            Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 14, ShadowDepth = 0, Opacity = 0.45, Color = Color.FromRgb(167, 213, 255) }
-        };
+            Data = Geometry.Parse("M 11,45 C 8,25 25,12 43,17 C 62,22 67,43 55,58 C 42,73 18,64 13,50"),
+            Stroke = new LinearGradientBrush(Color.FromRgb(215, 250, 255), Color.FromRgb(82, 205, 255), 35),
+            StrokeThickness = 6,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            StrokeLineJoin = PenLineJoin.Round,
+            Fill = Brushes.Transparent
+        });
+        logo.Children.Add(new PathShape
+        {
+            Data = Geometry.Parse("M 20,23 C 37,9 62,21 61,40 C 60,58 42,69 26,58 C 12,48 13,31 20,23"),
+            Stroke = new LinearGradientBrush(Color.FromRgb(234, 213, 255), Color.FromRgb(144, 126, 255), 45),
+            StrokeThickness = 5,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            StrokeLineJoin = PenLineJoin.Round,
+            Fill = Brushes.Transparent
+        });
+        logo.Children.Add(new PathShape
+        {
+            Data = Geometry.Parse("M 42,26 L 56,40 L 42,54 L 28,40 Z"),
+            Fill = new LinearGradientBrush(Colors.White, Color.FromRgb(190, 235, 255), 45),
+            Stroke = new SolidColorBrush(Color.FromArgb(190, 255, 255, 255)),
+            StrokeThickness = 1
+        });
+        logo.Effect = new System.Windows.Media.Effects.DropShadowEffect
+        { BlurRadius = 17, ShadowDepth = 0, Opacity = 0.55, Color = Color.FromRgb(135, 205, 255) };
         emblem.Children.Add(logo);
         Grid.SetColumn(emblem, 1);
         grid.Children.Add(emblem);
