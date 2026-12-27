@@ -48,6 +48,7 @@ public partial class MainWindow : Window
         AddNavigation("Диагностика", "M3,12 L7,12 L10,5 L14,19 L17,12 L21,12", ShowDiagnostics);
         AddNavigation("Инструменты", "M4,6 L20,6 M4,12 L20,12 M4,18 L20,18 M9,3 L9,9 M15,9 L15,15 M7,15 L7,21", ShowAdvanced);
 
+        SelectPageButton("Главная");
         ShowOverview();
         Log("Приложение запущено. Все основные разделы доступны на русском языке.");
         SetStatus("Готово к работе", true);
