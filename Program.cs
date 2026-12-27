@@ -21,6 +21,7 @@ sealed class MainForm : Form
     readonly Color panel = Color.FromArgb(27, 30, 39);
     readonly Color accent = Color.FromArgb(105, 130, 255);
     readonly TextBox log = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BackColor = Color.FromArgb(12, 14, 19), ForeColor = Color.Gainsboro, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, Font = new Font("Consolas", 9.5f) };
+    readonly FlowLayoutPanel actions = new() { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = Color.FromArgb(17, 19, 25), Padding = new Padding(0, 4, 8, 4) };
     readonly Label status = new() { Text = "Готов к работе", ForeColor = Color.LightGreen, AutoSize = true };
     readonly string temp = Path.GetTempPath();
 
@@ -48,14 +49,16 @@ sealed class MainForm : Form
         AddNav(side, "Diagnostics", () => ShowDiagnostics());
         AddNav(side, "Advanced", () => ShowAdvanced());
         side.Controls.Add(new Label { Text = "Windows 11 • x64", ForeColor = Color.Gray, Padding = new Padding(4, 20, 0, 0), AutoSize = true });
-        var main = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), RowCount = 3, ColumnCount = 1 };
+        var main = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(24), RowCount = 4, ColumnCount = 1 };
         main.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
+        main.RowStyles.Add(new RowStyle(SizeType.Absolute, 220));
         main.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         main.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));
         root.Controls.Add(main, 1, 0);
         main.Controls.Add(new Label { Text = "Панель управления", Font = new Font("Segoe UI", 19, FontStyle.Bold), Dock = DockStyle.Fill }, 0, 0);
-        main.Controls.Add(log, 0, 1);
-        main.Controls.Add(status, 0, 2);
+        main.Controls.Add(actions, 0, 1);
+        main.Controls.Add(log, 0, 2);
+        main.Controls.Add(status, 0, 3);
         Write("Ultimate Optimization запущен. Выбери раздел слева.");
         ShowOverview();
     }
@@ -68,7 +71,7 @@ sealed class MainForm : Form
 
     void Reset(string title, string description)
     {
-        log.Clear(); Write(title); Write(new string('─', 55)); Write(description); Write("");
+        log.Clear(); actions.Controls.Clear(); Write(title); Write(new string('─', 55)); Write(description); Write("");
     }
     void Write(string s) => log.AppendText($"[{DateTime.Now:HH:mm:ss}] {s}{Environment.NewLine}");
     void SetStatus(string s, bool ok = true) { status.Text = s; status.ForeColor = ok ? Color.LightGreen : Color.Orange; }
@@ -146,7 +149,7 @@ sealed class MainForm : Form
     {
         var b = new Button { Text = "▶  " + text, Width = 620, Height = 42, BackColor = Color.FromArgb(42, 48, 65), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(12, 0, 0, 0), Margin = new Padding(0, 7, 0, 7) };
         b.FlatAppearance.BorderColor = accent; b.Click += (_, _) => { try { action(); } catch (Exception ex) { Write("ОШИБКА: " + ex.Message); SetStatus("Ошибка выполнения", false); } };
-        log.Controls.Add(b);
+        actions.Controls.Add(b);
     }
     void RunSafe(string name, Action action)
     {
@@ -157,12 +160,9 @@ sealed class MainForm : Form
     {
         RunSafe(exe, () =>
         {
-            var p = new Process { StartInfo = new ProcessStartInfo(exe, args) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true } };
-            p.Start(); Write($"Запущено: {exe} {args}");
-            var output = p.StandardOutput.ReadToEnd(); var error = p.StandardError.ReadToEnd(); p.WaitForExit();
-            if (!string.IsNullOrWhiteSpace(output)) Write(output.Trim());
-            if (!string.IsNullOrWhiteSpace(error)) Write(error.Trim());
-            Write($"Код завершения: {p.ExitCode}");
+            Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = true, Verb = "runas" });
+            Write($"Команда запущена: {exe} {args}");
+            Write("Окно команды Windows открыто отдельно; дождись завершения операции.");
         });
     }
     void Confirm(string message, Action yes)
