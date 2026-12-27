@@ -278,8 +278,7 @@ public partial class MainWindow : Window
         copy.Children.Add(capsule);
         copy.Children.Add(new TextBlock
         {
-            Text = "Твой компьютер.
-Твои правила.",
+            Text = "Твой компьютер.\nТвои правила.",
             Foreground = textPrimary,
             FontSize = 30,
             FontWeight = FontWeights.SemiBold,
