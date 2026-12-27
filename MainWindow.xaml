@@ -87,6 +87,15 @@
         </DataTemplate>
     </Window.Resources>
 
+    <Grid>
+        <Ellipse Width="540" Height="540" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-260,-150,0" Opacity="0.55">
+            <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#705E8BFF" Offset="0"/><GradientStop Color="#245E8BFF" Offset="0.48"/><GradientStop Color="#005E8BFF" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+            <Ellipse.Effect><BlurEffect Radius="90"/></Ellipse.Effect>
+        </Ellipse>
+        <Ellipse Width="470" Height="470" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-230,0,0,-250" Opacity="0.36">
+            <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#735E4DCE" Offset="0"/><GradientStop Color="#205E4DCE" Offset="0.5"/><GradientStop Color="#005E4DCE" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+            <Ellipse.Effect><BlurEffect Radius="85"/></Ellipse.Effect>
+        </Ellipse>
     <Border x:Name="Shell" Margin="9" CornerRadius="28" BorderThickness="1" BorderBrush="#42FFFFFF" ClipToBounds="True">
         <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#F20B1424" Offset="0"/><GradientStop Color="#F0111D31" Offset="0.52"/><GradientStop Color="#F20A1324" Offset="1"/>
@@ -103,11 +112,16 @@
                         <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                             <GradientStop Color="#8A6D8FFF" Offset="0"/><GradientStop Color="#B14FBCD9" Offset="1"/>
                         </LinearGradientBrush></Border.Background>
-                        <Viewbox Margin="6"><Path Data="M4,3 L4,14 C4,19 7,22 12,22 C17,22 20,19 20,14 L20,3 L16,3 L16,14 C16,17 15,18 12,18 C9,18 8,17 8,14 L8,3 Z M14,2 L10,10 L13,10 L11,17 L18,8 L15,8 L17,2 Z" Fill="#FFFFFF"/></Viewbox>
+                        <Viewbox Margin="4"><Grid>
+                            <Ellipse Width="20" Height="20" Stroke="#A9F0FF" StrokeThickness="2.2" Opacity="0.95"/>
+                            <Path Data="M5,13 C4,6 11,2 17,5 C23,8 24,16 19,20 C14,24 6,20 5,13" Stroke="#7EE4FF" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent"/>
+                            <Path Data="M8,6 C14,1 23,6 22,13 C21,20 13,23 8,18" Stroke="#B8A7FF" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent"/>
+                            <Path Data="M13,8 L18,13 L13,18 L8,13 Z" Fill="#F8FDFF"/>
+                        </Grid></Viewbox>
                     </Border>
                     <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="ULTIMATE OPTIMIZATION" Foreground="#F3F7FF" FontSize="11" FontWeight="Bold"/>
-                        <TextBlock Text="ЦЕНТР УПРАВЛЕНИЯ КОМПЬЮТЕРОМ" Foreground="#8394B0" FontSize="8.5" Margin="0,2,0,0"/>
+                        <TextBlock Text="ОПТИМИЗАЦИЯ ПК" Foreground="#F3F7FF" FontSize="11" FontWeight="Bold"/>
+                        <TextBlock Text="ЕДИНЫЙ ЦЕНТР УПРАВЛЕНИЯ" Foreground="#8394B0" FontSize="8.5" Margin="0,2,0,0"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
@@ -172,9 +186,10 @@
                         <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#79D7B5" VerticalAlignment="Center"/>
                         <TextBlock x:Name="StatusText" Text="Готово к работе" Foreground="#A9B8CD" FontSize="10.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock Text="ВЕРСИЯ 0.2  •  WINDOWS x64" Foreground="#61728B" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBlock Text="ВЕРСИЯ 0.2  •  ДЛЯ WINDOWS 64-БИТ" Foreground="#61728B" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
         </Grid>
     </Border>
+</Grid>
 </Window>
