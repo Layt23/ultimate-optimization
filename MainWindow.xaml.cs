@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.IO;
 using System.Management;
 using System.Security.Principal;
 using System.Text;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using PathShape = System.Windows.Shapes.Path;
+using EllipseShape = System.Windows.Shapes.Ellipse;
 
 namespace UltimateOptimization;
 
@@ -310,7 +312,7 @@ public partial class MainWindow : Window
         grid.Children.Add(copy);
 
         var emblem = new Grid { Width = 150, Height = 150, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        var glow = new Ellipse
+        var glow = new EllipseShape
         {
             Width = 146,
             Height = 146,
@@ -318,7 +320,7 @@ public partial class MainWindow : Window
             Effect = new System.Windows.Media.Effects.BlurEffect { Radius = 9 }
         };
         emblem.Children.Add(glow);
-        var ring = new Ellipse
+        var ring = new EllipseShape
         {
             Width = 110,
             Height = 110,
