@@ -106,8 +106,8 @@
                         <Viewbox Margin="6"><Path Data="M4,3 L4,14 C4,19 7,22 12,22 C17,22 20,19 20,14 L20,3 L16,3 L16,14 C16,17 15,18 12,18 C9,18 8,17 8,14 L8,3 Z M14,2 L10,10 L13,10 L11,17 L18,8 L15,8 L17,2 Z" Fill="#FFFFFF"/></Viewbox>
                     </Border>
                     <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="ULTIMATE OPTIMIZATION" Foreground="#F3F7FF" FontSize="11" FontWeight="Bold" CharacterSpacing="1.4"/>
-                        <TextBlock Text="ЦЕНТР УПРАВЛЕНИЯ КОМПЬЮТЕРОМ" Foreground="#8394B0" FontSize="8.5" CharacterSpacing="1.1" Margin="0,2,0,0"/>
+                        <TextBlock Text="ULTIMATE OPTIMIZATION" Foreground="#F3F7FF" FontSize="11" FontWeight="Bold"/>
+                        <TextBlock Text="ЦЕНТР УПРАВЛЕНИЯ КОМПЬЮТЕРОМ" Foreground="#8394B0" FontSize="8.5" Margin="0,2,0,0"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
@@ -121,7 +121,7 @@
                 <Grid Margin="17,24,17,18">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="14"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                     <StackPanel Grid.Row="0" Margin="9,0,0,0">
-                        <TextBlock Text="РАБОЧЕЕ ПРОСТРАНСТВО" Foreground="#71839F" FontSize="9" FontWeight="Bold" CharacterSpacing="1.2"/>
+                        <TextBlock Text="РАБОЧЕЕ ПРОСТРАНСТВО" Foreground="#71839F" FontSize="9" FontWeight="Bold"/>
                         <TextBlock Text="Всё под контролем" Foreground="#E8EFFB" FontSize="17" FontWeight="SemiBold" Margin="0,7,0,0"/>
                     </StackPanel>
                     <StackPanel x:Name="NavHost" Grid.Row="2"/>
@@ -129,7 +129,7 @@
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <Ellipse Width="7" Height="7" Fill="#77D6B2" VerticalAlignment="Center"/>
-                                <TextBlock Text="  ЗАЩИТА СОХРАНЕНА" Foreground="#A8E0C9" FontSize="9" FontWeight="Bold" CharacterSpacing="0.7"/>
+                                <TextBlock Text="  ЗАЩИТА СОХРАНЕНА" Foreground="#A8E0C9" FontSize="9" FontWeight="Bold"/>
                             </StackPanel>
                             <TextBlock Text="Изменения обратимы. Критичные службы и защита Windows не отключаются." Foreground="#8999B1" FontSize="10.5" TextWrapping="Wrap" LineHeight="16" Margin="0,9,0,0"/>
                         </StackPanel>
@@ -141,13 +141,13 @@
                 <Grid.RowDefinitions><RowDefinition Height="82"/><RowDefinition Height="*"/><RowDefinition Height="112"/></Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="PageTitle" Text="Главная" Foreground="#F5F8FF" FontSize="27" FontWeight="SemiBold" CharacterSpacing="0.4"/>
+                        <TextBlock x:Name="PageTitle" Text="Главная" Foreground="#F5F8FF" FontSize="27" FontWeight="SemiBold"/>
                         <TextBlock x:Name="PageSubtitle" Text="Сводка и быстрый доступ к настройкам Windows" Foreground="#92A2BC" FontSize="12.5" Margin="1,5,0,0"/>
                     </StackPanel>
                     <Border HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="14" Background="#1EFFFFFF" BorderBrush="#29FFFFFF" BorderThickness="1" Padding="12,8">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="7" Height="7" Fill="#79D7B5" VerticalAlignment="Center"/>
-                            <TextBlock Text="  WINDOWS 11" Foreground="#CAD7E9" FontSize="9" FontWeight="Bold" CharacterSpacing="0.8"/>
+                            <TextBlock Text="  WINDOWS 11" Foreground="#CAD7E9" FontSize="9" FontWeight="Bold"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -158,8 +158,8 @@
                     <Grid>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="АКТИВНОСТЬ" Foreground="#8A9BB4" FontSize="9" FontWeight="Bold" CharacterSpacing="1.2"/>
-                            <TextBlock Text="  /  ПОСЛЕДНИЕ ДЕЙСТВИЯ" Foreground="#62748E" FontSize="9" FontWeight="Bold" CharacterSpacing="0.7"/>
+                            <TextBlock Text="АКТИВНОСТЬ" Foreground="#8A9BB4" FontSize="9" FontWeight="Bold"/>
+                            <TextBlock Text="  /  ПОСЛЕДНИЕ ДЕЙСТВИЯ" Foreground="#62748E" FontSize="9" FontWeight="Bold"/>
                         </StackPanel>
                         <ItemsControl x:Name="LogItems" Grid.Row="1" Margin="0,6,0,0" ItemTemplate="{StaticResource LogItemTemplate}"/>
                     </Grid>
@@ -172,7 +172,7 @@
                         <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#79D7B5" VerticalAlignment="Center"/>
                         <TextBlock x:Name="StatusText" Text="Готово к работе" Foreground="#A9B8CD" FontSize="10.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock Text="ВЕРСИЯ 0.2  •  WINDOWS x64" Foreground="#61728B" FontSize="9" CharacterSpacing="0.8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBlock Text="ВЕРСИЯ 0.2  •  WINDOWS x64" Foreground="#61728B" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
         </Grid>
