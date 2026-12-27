@@ -1,11 +1,10 @@
-name: Build Windows EXE
+name: Build and Release Windows EXE
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 permissions:
-  contents: read
-  actions: write
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -18,10 +17,19 @@ jobs:
           dotnet-version: 8.0.x
       - name: Publish single-file EXE
         run: dotnet publish UltimateOptimization.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-      - name: Upload EXE artifact
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: Ultimate-Optimization-Windows-x64
           path: bin/Release/net8.0-windows/win-x64/publish/Ultimate Optimization.exe
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Ultimate Optimization v0.1.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          make_latest: true
+          files: bin/Release/net8.0-windows/win-x64/publish/Ultimate Optimization.exe
