@@ -61,7 +61,7 @@
             <Setter Property="Focusable" Value="False"/><Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type ToggleButton}">
                 <Grid Width="56" Height="32">
-                    <Border x:Name="Track" CornerRadius="16" Background="#39475D" BorderBrush="#52FFFFFF" BorderThickness="1">
+                    <Border x:Name="Track" CornerRadius="16" BorderBrush="#52FFFFFF" BorderThickness="1">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                 <GradientStop Color="#465873" Offset="0"/>
