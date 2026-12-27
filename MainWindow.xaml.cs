@@ -261,7 +261,6 @@ public partial class MainWindow : Window
             Foreground = textMuted,
             FontSize = 9,
             FontWeight = FontWeights.Bold,
-            CharacterSpacing = 1.2
         });
         if (!string.IsNullOrWhiteSpace(detail))
             panel.Children.Add(new TextBlock
