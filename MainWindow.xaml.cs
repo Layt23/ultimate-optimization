@@ -414,7 +414,7 @@ public partial class MainWindow : Window
         var card = GlassCard(new Thickness(17), new Thickness(0, 0, 12, 12));
         card.MinHeight = 124;
         var stack = new StackPanel();
-        stack.Children.Add(new TextBlock { Text = label, Foreground = textMuted, FontSize = 8.5, FontWeight = FontWeights.Bold, CharacterSpacing = 0.8 });
+        stack.Children.Add(new TextBlock { Text = label, Foreground = textMuted, FontSize = 8.5, FontWeight = FontWeights.Bold });
         stack.Children.Add(new TextBlock { Text = value, Foreground = textPrimary, FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 4) });
         stack.Children.Add(new TextBlock { Text = detail, Foreground = textSecondary, FontSize = 10, TextWrapping = TextWrapping.Wrap });
         card.Child = stack;
