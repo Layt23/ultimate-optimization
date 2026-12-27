@@ -413,6 +413,7 @@ public partial class MainWindow : Window
         int? epp = ReadEpp(out _);
         AddInfoCard("Процессор", "Активная схема: " + GetActivePowerPlan(),
             "EPP по сети питания: " + (epp.HasValue ? epp.Value.ToString(CultureInfo.InvariantCulture) + " / 100" : "не поддерживается или скрыт прошивкой"));
+        AddInfoCard("Windows", GetWindowsVersion(), Environment.Is64BitOperatingSystem ? "64-разрядная система" : "32-разрядная система");
         AddInfoCard("Накопитель", "TRIM: " + (trim == true ? "включён" : trim == false ? "отключён" : "не удалось определить"),
             "Оптимизация тома запускается штатной командой Windows.");
         AddInfoCard("Память", "Сжатие памяти: " + (compression.HasValue ? (compression.Value ? "включено" : "отключено") : "не удалось определить"),
@@ -1077,8 +1078,6 @@ public partial class MainWindow : Window
         ShowNetwork();
     }
 
-    private void ApplyVisualProfileNotUsed() { }
-
     private void OpenNvidiaControlPanel()
     {
         try
@@ -1197,13 +1196,6 @@ public partial class MainWindow : Window
         catch { }
         return "Не удалось определить";
     }
-
-    private static string RunMemoryDetail()
-    {
-        return "Windows управляет использованием физической памяти и файлом подкачки.";
-    }
-
-    private static string EscapePowerShell(string value) => value.Replace("'", "''", StringComparison.Ordinal);
 
     private void Execute(string label, Action action)
     {
