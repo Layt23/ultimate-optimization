@@ -218,7 +218,7 @@
                         <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#79D7B5" VerticalAlignment="Center"/>
                         <TextBlock x:Name="StatusText" Text="Готово к работе" Foreground="#A9B8CD" FontSize="10.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock Text="ВЕРСИЯ 0.2  •  ДЛЯ WINDOWS 64-БИТ" Foreground="#61728B" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    <TextBlock Text="ЭКСПЕРТНЫЙ РЕЖИМ  •  WINDOWS 64-БИТ" Foreground="#61728B" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
         </Grid>
