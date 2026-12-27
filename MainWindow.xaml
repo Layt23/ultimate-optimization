@@ -61,10 +61,24 @@
             <Setter Property="Focusable" Value="False"/><Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type ToggleButton}">
                 <Grid Width="56" Height="32">
-                    <Border x:Name="Track" CornerRadius="16" Background="#39475D" BorderBrush="#42FFFFFF" BorderThickness="1"/>
-                    <Ellipse x:Name="Knob" Width="24" Height="24" Fill="#F5F8FF" HorizontalAlignment="Left" Margin="4,0,0,0">
+                    <Border x:Name="Track" CornerRadius="16" Background="#39475D" BorderBrush="#52FFFFFF" BorderThickness="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#465873" Offset="0"/>
+                                <GradientStop Color="#28364D" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Ellipse x:Name="Knob" Width="24" Height="24" HorizontalAlignment="Left" Margin="4,0,0,0">
+                        <Ellipse.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                <GradientStop Color="#DCEBFF" Offset="0.55"/>
+                                <GradientStop Color="#AFC9F4" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Ellipse.Fill>
                         <Ellipse.RenderTransform><TranslateTransform X="0"/></Ellipse.RenderTransform>
-                        <Ellipse.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.22" Color="#000000"/></Ellipse.Effect>
+                        <Ellipse.Effect><DropShadowEffect BlurRadius="9" ShadowDepth="1" Opacity="0.28" Color="#000000"/></Ellipse.Effect>
                     </Ellipse>
                 </Grid>
                 <ControlTemplate.Triggers>
@@ -77,7 +91,25 @@
                         <Setter TargetName="Track" Property="BorderBrush" Value="#89B8FFFF"/>
                         <Setter TargetName="Knob" Property="RenderTransform"><Setter.Value><TranslateTransform X="24"/></Setter.Value></Setter>
                     </Trigger>
-                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#82D3E5FF"/></Trigger>
+                    <EventTrigger RoutedEvent="ToggleButton.Checked">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Knob"
+                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                    From="0" To="24" Duration="0:0:0.16"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                    <EventTrigger RoutedEvent="ToggleButton.Unchecked">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Knob"
+                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                    From="24" To="0" Duration="0:0:0.16"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#B4E6F7FF"/></Trigger>
                     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Track" Property="Opacity" Value="0.45"/><Setter TargetName="Knob" Property="Opacity" Value="0.6"/></Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate></Setter.Value></Setter>
