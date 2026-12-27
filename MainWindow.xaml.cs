@@ -21,6 +21,7 @@ namespace UltimateOptimization;
 public partial class MainWindow : Window
 {
     private readonly ObservableCollection<string> activity = new();
+    private WrapPanel? activeCardGroup;
     private readonly List<(Button Button, PathShape Icon)> navigation = new();
     private readonly Brush glass = new SolidColorBrush(Color.FromArgb(34, 255, 255, 255));
     private readonly Brush glassBorder = new SolidColorBrush(Color.FromArgb(48, 255, 255, 255));
@@ -39,6 +40,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         Icon = CreateWindowIcon();
         LogItems.ItemsSource = activity;
+        ContentHost.SizeChanged += (_, _) => UpdateResponsiveCards();
 
         AddNavigation("Главная", "M3,10 L12,3 21,10 21,20 14,20 14,14 10,14 10,20 3,20 Z", ShowOverview);
         AddNavigation("Игры", "M6,9 C4,9 3,10.5 3,12.5 L4,17 C4.5,19 6.5,19.5 8,18 L10,16 L14,16 L16,18 C17.5,19.5 19.5,19 20,17 L21,12.5 C21,10.5 20,9 18,9 Z M7,12 L10,12 M8.5,10.5 L8.5,13.5 M16,12 L16.1,12 M18,14 L18.1,14", ShowGaming);
@@ -106,14 +108,22 @@ public partial class MainWindow : Window
         using (DrawingContext dc = visual.RenderOpen())
         {
             dc.DrawRoundedRectangle(
-                new LinearGradientBrush(Color.FromRgb(105, 117, 225), Color.FromRgb(72, 191, 210), 45),
-                new Pen(new SolidColorBrush(Color.FromArgb(170, 220, 240, 255)), 1.5),
-                new Rect(1, 1, 62, 62), 17, 17);
-
-            Geometry mark = Geometry.Parse("M14,8 L14,29 C14,38 19,44 28,44 C37,44 42,38 42,29 L42,8 L34,8 L34,29 C34,33 32,36 28,36 C24,36 22,33 22,29 L22,8 Z M34,7 L25,24 L32,24 L28,42 L43,21 L36,21 L40,7 Z");
-            dc.DrawGeometry(Brushes.White, null, mark);
+                new LinearGradientBrush(Color.FromRgb(92, 113, 226), Color.FromRgb(40, 190, 218), 42),
+                new Pen(new SolidColorBrush(Color.FromArgb(210, 230, 248, 255)), 1.6),
+                new Rect(1, 1, 62, 62), 18, 18);
+            dc.DrawEllipse(new RadialGradientBrush(Color.FromArgb(130, 170, 226, 255), Color.FromArgb(0, 72, 115, 255)),
+                null, new Point(32, 32), 27, 27);
+            Geometry loopA = Geometry.Parse("M 13,33 C 13,17 25,8 39,13 C 54,18 56,36 46,47 C 36,58 18,51 14,39");
+            Geometry loopB = Geometry.Parse("M 19,17 C 32,7 51,16 51,31 C 51,46 37,55 25,48 C 14,41 12,27 19,17");
+            dc.DrawGeometry(null, new Pen(new LinearGradientBrush(Color.FromRgb(209, 250, 255), Color.FromRgb(91, 214, 255), 35), 5.2)
+            { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, loopA);
+            dc.DrawGeometry(null, new Pen(new LinearGradientBrush(Color.FromRgb(224, 207, 255), Color.FromRgb(140, 124, 255), 40), 4.2)
+            { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, loopB);
+            Geometry diamond = Geometry.Parse("M 32,21 L 43,32 L 32,43 L 21,32 Z");
+            dc.DrawGeometry(new LinearGradientBrush(Colors.White, Color.FromRgb(202, 241, 255), 35),
+                new Pen(new SolidColorBrush(Color.FromArgb(170, 255, 255, 255)), 1), diamond);
+            dc.DrawEllipse(new SolidColorBrush(Color.FromArgb(160, 255, 255, 255)), null, new Point(23, 18), 2.2, 2.2);
         }
-
         var bitmap = new RenderTargetBitmap(64, 64, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(visual);
         bitmap.Freeze();
@@ -210,45 +220,65 @@ public partial class MainWindow : Window
         PageTitle.Text = title;
         PageSubtitle.Text = subtitle;
         ContentHost.Children.Clear();
+        activeCardGroup = null;
     }
 
     private Border GlassCard(Thickness? padding = null, Thickness? margin = null)
     {
         return new Border
         {
-            CornerRadius = new CornerRadius(21),
+            CornerRadius = new CornerRadius(23),
             Background = new LinearGradientBrush(
-                Color.FromArgb(46, 255, 255, 255),
-                Color.FromArgb(22, 185, 210, 255),
-                90),
-            BorderBrush = glassBorder,
+                new GradientStopCollection
+                {
+                    new GradientStop(Color.FromArgb(62, 255, 255, 255), 0),
+                    new GradientStop(Color.FromArgb(34, 178, 210, 255), 0.42),
+                    new GradientStop(Color.FromArgb(22, 126, 145, 209), 1)
+                }, 35),
+            BorderBrush = new LinearGradientBrush(
+                Color.FromArgb(104, 255, 255, 255),
+                Color.FromArgb(42, 138, 178, 255),
+                30),
             BorderThickness = new Thickness(1),
             Padding = padding ?? new Thickness(20),
             Margin = margin ?? new Thickness(0, 0, 0, 14),
             Effect = new System.Windows.Media.Effects.DropShadowEffect
             {
-                BlurRadius = 20,
-                ShadowDepth = 4,
-                Opacity = 0.13,
-                Color = Colors.Black
+                BlurRadius = 24,
+                ShadowDepth = 5,
+                Opacity = 0.18,
+                Color = Color.FromRgb(0, 0, 0)
             }
         };
     }
 
     private TextBlock SectionHeading(string title, string? detail = null)
     {
-        var panel = new StackPanel { Margin = new Thickness(5, 10, 0, 11) };
+        var panel = new StackPanel { Margin = new Thickness(5, 14, 0, 10) };
         panel.Children.Add(new TextBlock
         {
             Text = title.ToUpperInvariant(),
             Foreground = textMuted,
             FontSize = 9,
-            FontWeight = FontWeights.Bold
+            FontWeight = FontWeights.Bold,
+            CharacterSpacing = 1.2
         });
         if (!string.IsNullOrWhiteSpace(detail))
-            panel.Children.Add(new TextBlock { Text = detail, Foreground = textSecondary, FontSize = 11, Margin = new Thickness(0, 4, 0, 0) });
-
+            panel.Children.Add(new TextBlock
+            {
+                Text = detail,
+                Foreground = textSecondary,
+                FontSize = 11,
+                Margin = new Thickness(0, 4, 0, 0),
+                TextWrapping = TextWrapping.Wrap
+            });
         ContentHost.Children.Add(panel);
+        activeCardGroup = new WrapPanel
+        {
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            Margin = new Thickness(0, 0, 0, 2)
+        };
+        ContentHost.Children.Add(activeCardGroup);
         return (TextBlock)panel.Children[0];
     }
 
@@ -362,28 +392,31 @@ public partial class MainWindow : Window
 
     private void AddStatCards()
     {
-        var grid = new UniformGrid { Columns = 3, Rows = 1, Margin = new Thickness(0, 0, 0, 9) };
-        grid.Children.Add(StatCard("ПРОЦЕССОР", GetCpuName(), "Модель процессора"));
-        grid.Children.Add(StatCard("ОПЕРАТИВНАЯ ПАМЯТЬ", GetRam(), "Установленная память"));
-        grid.Children.Add(StatCard("СИСТЕМА", Environment.Is64BitOperatingSystem ? "Windows x64" : "Windows x86", Environment.OSVersion.VersionString));
-        ContentHost.Children.Add(grid);
+        double available = GetContentWidth();
+        int columns = available >= 980 ? 3 : 2;
+        double cardWidth = Math.Max(210, (available - 34) / columns);
+        var cards = new[]
+        {
+            StatCard("ПРОЦЕССОР", GetCpuName(), "Модель процессора"),
+            StatCard("ОПЕРАТИВНАЯ ПАМЯТЬ", GetRam(), "Установленная память"),
+            StatCard("СИСТЕМА", Environment.Is64BitOperatingSystem ? "Windows · 64 бит" : "Windows · 32 бит", GetWindowsVersion())
+        };
+        foreach (var card in cards)
+        {
+            card.Width = cardWidth;
+            card.Tag = "responsive-stat";
+            card.Margin = new Thickness(0, 0, 12, 12);
+            activeCardGroup?.Children.Add(card);
+        }
     }
 
     private Border StatCard(string label, string value, string detail)
     {
-        var card = GlassCard(new Thickness(16), new Thickness(0, 0, 10, 0));
-        card.MinHeight = 114;
+        var card = GlassCard(new Thickness(17), new Thickness(0, 0, 12, 12));
+        card.MinHeight = 124;
         var stack = new StackPanel();
-        stack.Children.Add(new TextBlock { Text = label, Foreground = textMuted, FontSize = 8.5, FontWeight = FontWeights.Bold });
-        stack.Children.Add(new TextBlock
-        {
-            Text = value,
-            Foreground = textPrimary,
-            FontSize = 15,
-            FontWeight = FontWeights.SemiBold,
-            TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness(0, 12, 0, 4)
-        });
+        stack.Children.Add(new TextBlock { Text = label, Foreground = textMuted, FontSize = 8.5, FontWeight = FontWeights.Bold, CharacterSpacing = 0.8 });
+        stack.Children.Add(new TextBlock { Text = value, Foreground = textPrimary, FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 4) });
         stack.Children.Add(new TextBlock { Text = detail, Foreground = textSecondary, FontSize = 10, TextWrapping = TextWrapping.Wrap });
         card.Child = stack;
         return card;
@@ -526,44 +559,35 @@ public partial class MainWindow : Window
         try { initialValue = readValue(); }
         catch { initialValue = false; }
 
-        var card = GlassCard(new Thickness(18, 15, 18, 15));
+        var card = GlassCard(new Thickness(19, 17, 19, 17), new Thickness(0, 0, 14, 14));
+        card.Width = ResponsiveCardWidth();
+        card.MinHeight = 116;
+        card.Tag = "responsive-card";
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
         var textStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 15, 0) };
-        textStack.Children.Add(new TextBlock { Text = title, Foreground = textPrimary, FontSize = 13.5, FontWeight = FontWeights.SemiBold });
+        textStack.Children.Add(new TextBlock { Text = title, Foreground = textPrimary, FontSize = 13.5, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         textStack.Children.Add(new TextBlock
         {
-            Text = description,
-            Foreground = textSecondary,
-            FontSize = 10.5,
-            TextWrapping = TextWrapping.Wrap,
-            MaxWidth = 660,
-            Margin = new Thickness(0, 5, 0, 0)
+            Text = description, Foreground = textSecondary, FontSize = 10.5,
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0)
         });
         grid.Children.Add(textStack);
 
         var right = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         var state = new TextBlock
         {
-            Text = initialValue ? "ВКЛ." : "ВЫКЛ.",
-            Foreground = initialValue ? accent : textMuted,
-            FontSize = 9,
-            FontWeight = FontWeights.Bold,
-            VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(0, 0, 12, 0),
-            MinWidth = 38,
-            TextAlignment = TextAlignment.Right
+            Text = initialValue ? "ВКЛ." : "ВЫКЛ.", Foreground = initialValue ? accent : textMuted,
+            FontSize = 9, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0, 0, 11, 0), MinWidth = 37, TextAlignment = TextAlignment.Right
         };
         var toggle = new ToggleButton
         {
-            Style = (Style)FindResource("LiquidToggleStyle"),
-            IsChecked = initialValue,
-            VerticalAlignment = VerticalAlignment.Center,
-            ToolTip = "Включить или выключить параметр"
+            Style = (Style)FindResource("LiquidToggleStyle"), IsChecked = initialValue,
+            VerticalAlignment = VerticalAlignment.Center, ToolTip = "Включить или выключить параметр"
         };
-
         bool reverting = false;
         RoutedEventHandler changed = (_, _) =>
         {
@@ -594,41 +618,95 @@ public partial class MainWindow : Window
         Grid.SetColumn(right, 1);
         grid.Children.Add(right);
         card.Child = grid;
-        ContentHost.Children.Add(card);
+        AddCardToCurrentGroup(card);
     }
 
     private void AddActionCard(string title, string description, string buttonText, Action action)
     {
-        var card = GlassCard(new Thickness(17, 14, 17, 14));
-        var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        var card = GlassCard(new Thickness(19, 17, 19, 17), new Thickness(0, 0, 14, 14));
+        card.Width = ResponsiveCardWidth();
+        card.MinHeight = 158;
+        card.Tag = "responsive-card";
 
-        var copy = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
-        copy.Children.Add(new TextBlock { Text = title, Foreground = textPrimary, FontSize = 13, FontWeight = FontWeights.SemiBold });
-        copy.Children.Add(new TextBlock
+        var layout = new Grid();
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        var titleLine = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        titleLine.Children.Add(new Border
         {
-            Text = description,
-            Foreground = textSecondary,
-            FontSize = 10.5,
-            TextWrapping = TextWrapping.Wrap,
-            MaxWidth = 700,
-            Margin = new Thickness(0, 5, 0, 0)
+            Width = 8, Height = 8, CornerRadius = new CornerRadius(4), Background = accent,
+            Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center
         });
-        grid.Children.Add(copy);
+        titleLine.Children.Add(new TextBlock
+        {
+            Text = title, Foreground = textPrimary, FontSize = 13.2,
+            FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap
+        });
+        layout.Children.Add(titleLine);
+
+        var descriptionBlock = new TextBlock
+        {
+            Text = description, Foreground = textSecondary, FontSize = 10.5,
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(18, 9, 3, 15),
+            VerticalAlignment = VerticalAlignment.Top
+        };
+        Grid.SetRow(descriptionBlock, 1);
+        layout.Children.Add(descriptionBlock);
 
         var button = new Button
         {
-            Content = buttonText + "  ›",
-            Style = (Style)FindResource("GlassActionButtonStyle"),
-            VerticalAlignment = VerticalAlignment.Center
+            Content = buttonText + "   ›", Style = (Style)FindResource("GlassActionButtonStyle"),
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
+            MinWidth = 132
         };
         button.Click += (_, _) => Execute(title, action);
-        Grid.SetColumn(button, 1);
-        grid.Children.Add(button);
+        Grid.SetRow(button, 2);
+        layout.Children.Add(button);
 
-        card.Child = grid;
-        ContentHost.Children.Add(card);
+        card.Child = layout;
+        AddCardToCurrentGroup(card);
+    }
+
+    private void AddCardToCurrentGroup(UIElement card)
+    {
+        if (activeCardGroup is not null) activeCardGroup.Children.Add(card);
+        else ContentHost.Children.Add(card);
+    }
+
+    private double GetContentWidth()
+    {
+        double width = ContentHost.ActualWidth;
+        if (width < 400) width = Math.Max(700, ActualWidth - 330);
+        return width;
+    }
+
+    private double ResponsiveCardWidth()
+    {
+        double width = GetContentWidth();
+        return width >= 740 ? Math.Max(330, (width - 34) / 2) : Math.Max(300, width - 12);
+    }
+
+    private void UpdateResponsiveCards()
+    {
+        double width = GetContentWidth();
+        double actionWidth = width >= 740 ? Math.Max(330, (width - 34) / 2) : Math.Max(300, width - 12);
+        double statWidth = Math.Max(210, (width - 34) / (width >= 980 ? 3 : 2));
+        foreach (UIElement element in ContentHost.Children)
+        {
+            if (element is WrapPanel group)
+            {
+                foreach (UIElement child in group.Children)
+                {
+                    if (child is FrameworkElement card)
+                    {
+                        if (card.Tag as string == "responsive-card") card.Width = actionWidth;
+                        else if (card.Tag as string == "responsive-stat") card.Width = statWidth;
+                    }
+                }
+            }
+        }
     }
 
     private void Execute(string label, Action action)
