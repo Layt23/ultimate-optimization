@@ -206,7 +206,26 @@ sealed class MainForm : Form
     void ShowClean()
     {
         Reset("Clean", "Безопасная очистка пользовательских временных файлов.");
-        AddButton("Очистить пользовательскую TEMP", "Занятые системой файлы будут пропущены", () => Confirm("Удалить временные файлы из текущей TEMP-папки?", () => RunSafe("Очистка TEMP", () => { int count = 0; long bytes = 0; foreach (var f in Directory.EnumerateFiles(temp, "*", SearchOption.AllDirectories)) { try { var i = new FileInfo(f); bytes += i.Length; i.Delete(); count++; } catch { } } foreach (var d in Directory.EnumerateDirectories(temp)) { try { Directory.Delete(d, true); } catch { } } Write($"Удалено файлов: {count}; освобождено примерно {bytes / 1048576} MB."); }));
+        AddButton("Очистить пользовательскую TEMP", "Занятые системой файлы будут пропущены", () => Confirm("Удалить временные файлы из текущей TEMP-папки?", () => RunSafe("Очистка TEMP", () =>
+        {
+            int count = 0;
+            long bytes = 0;
+            try
+            {
+                foreach (var file in Directory.EnumerateFiles(temp, "*", SearchOption.TopDirectoryOnly))
+                {
+                    try { var info = new FileInfo(file); bytes += info.Length; info.Delete(); count++; }
+                    catch { }
+                }
+                foreach (var directory in Directory.EnumerateDirectories(temp, "*", SearchOption.TopDirectoryOnly))
+                {
+                    try { Directory.Delete(directory, true); }
+                    catch { }
+                }
+                Write($"Удалено файлов: {count}; освобождено примерно {bytes / 1048576} MB.");
+            }
+            catch (Exception ex) { Write("Часть TEMP пропущена: " + ex.Message); }
+        })));
         AddButton("TRIM для SSD", "Запустить штатную оптимизацию диска C:", () => RunCmd("defrag", "C: /L"));
         AddButton("Очистка диска Windows", "Открыть встроенную утилиту cleanmgr", () => Process.Start("cleanmgr.exe"));
     }
