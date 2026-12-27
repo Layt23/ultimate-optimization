@@ -15,9 +15,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Publish single-file EXE
+      - name: Publish Windows x64 application
         run: dotnet publish UltimateOptimization.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./publish
-      - name: Upload build artifact
+      - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
           name: Ultimate-Optimization-Windows-x64
@@ -27,28 +27,31 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
-          name: Ultimate Optimization v0.1.${{ github.run_number }}
+          tag_name: v0.2.${{ github.run_number }}
+          name: Ultimate Optimization v0.2.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           draft: false
           prerelease: false
           make_latest: true
           body: |
-            ## Ultimate Optimization v0.1.${{ github.run_number }}
+            ## Ultimate Optimization v0.2.${{ github.run_number }}
 
-            ### Добавлено
-            - Тёмный интерфейс с разделами «Обзор», Gaming, System, Network, Clean, Diagnostics и Advanced.
-            - Просмотр основных сведений о Windows, процессоре, оперативной памяти и правах администратора.
-            - Управление игровым режимом Windows и планом питания.
+            ### Новый интерфейс
+            - Полностью заменена старая WinForms-оболочка на WPF.
+            - Создан тёмный интерфейс с полупрозрачными стеклянными панелями, мягкими градиентами и скруглениями в духе Liquid Glass.
+            - Добавлены собственный знак приложения, векторные иконки разделов и аккуратная рамка окна с перетаскиванием и изменением размера.
+            - Для интерфейса выбран Segoe UI Variable; все названия разделов, подсказки, кнопки и статусы переведены на русский язык.
 
-            ### Изменено
-            - Кнопки действий размещены в отдельной панели, журнал работы — отдельно.
-            - Диагностические команды запускаются в отдельных окнах Windows, чтобы был виден ход выполнения.
+            ### Управление
+            - Добавлены переключатели игрового режима Windows, фоновой записи клипов и плана высокой производительности.
+            - Сохранены инструменты для сети, очистки TEMP, TRIM, проверки SFC/DISM, отчёта DirectX и системных настроек.
+            - Добавлены журнал последних действий и строка состояния.
 
-            ### Исправлено
-            - Настроена сборка самостоятельного Windows x64 EXE и прикрепление файла непосредственно к релизу.
-
-            ### Важно
-            - Приложение запрашивает права администратора через UAC.
-            - Сброс Winsock может потребовать перезагрузки.
+            ### Безопасность
+            - Переключатели показывают исходное состояние параметров и позволяют вернуть изменение.
+            - Очистка затрагивает только пользовательскую TEMP-папку; занятые файлы пропускаются.
+            - Защита Windows и критичные системные службы автоматически не отключаются.
+            
+            ### Сборка
+            - Самостоятельный Windows x64 EXE, не требующий отдельной установки .NET Runtime.
           files: publish/Ultimate Optimization.exe
