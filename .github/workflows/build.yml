@@ -16,12 +16,12 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Publish single-file EXE
-        run: dotnet publish UltimateOptimization.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+        run: dotnet publish UltimateOptimization.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./publish
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: Ultimate-Optimization-Windows-x64
-          path: bin/Release/net8.0-windows/win-x64/publish/Ultimate Optimization.exe
+          path: publish/Ultimate Optimization.exe
           if-no-files-found: error
           retention-days: 30
       - name: Publish GitHub Release
@@ -30,6 +30,25 @@ jobs:
           tag_name: v0.1.${{ github.run_number }}
           name: Ultimate Optimization v0.1.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          generate_release_notes: true
+          draft: false
+          prerelease: false
           make_latest: true
-          files: bin/Release/net8.0-windows/win-x64/publish/Ultimate Optimization.exe
+          body: |
+            ## Ultimate Optimization v0.1.${{ github.run_number }}
+
+            ### Добавлено
+            - Тёмный интерфейс с разделами «Обзор», Gaming, System, Network, Clean, Diagnostics и Advanced.
+            - Просмотр основных сведений о Windows, процессоре, оперативной памяти и правах администратора.
+            - Управление игровым режимом Windows и планом питания.
+
+            ### Изменено
+            - Кнопки действий размещены в отдельной панели, журнал работы — отдельно.
+            - Диагностические команды запускаются в отдельных окнах Windows, чтобы был виден ход выполнения.
+
+            ### Исправлено
+            - Настроена сборка самостоятельного Windows x64 EXE и прикрепление файла непосредственно к релизу.
+
+            ### Важно
+            - Приложение запрашивает права администратора через UAC.
+            - Сброс Winsock может потребовать перезагрузки.
+          files: publish/Ultimate Optimization.exe
